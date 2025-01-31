@@ -23,3 +23,39 @@ http.authorizeHttpRequests((auth) -> auth <br>
 ```
 
 </details>
+
+<details>
+ <summary>userdetails가 null을 return 하는 문제 발생</summary>
+
+<br>
+
+  **문제사항** <br>
+ 회원가입을 구현 후 로그인 구현을 했는데 테스트 시 userdetails가 null을 return하면서 로그인에 실패하는 상황이 발생
+ ```
+obtainUsername(request)와 obtainPassword(request)
+```
+<br>
+
+  **해결** <br>
+obtain으로 아이디, 비밀번호 값을 받아서 json을 못넘기는 것으로 확인
+
+json을 java 객체로 바꾸기 위해서 dto 형식으로 데이터를 받기로 판단 -> logindto 생성 후 처리
+
+```
+try {
+    ObjectMapper objectMapper = new ObjectMapper();
+    ServletInputStream inputStream = request.getInputStream();
+    String messageBody = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
+    loginDTO = objectMapper.readValue(messageBody, LoginDTO.class);
+
+} catch (IOException e) {
+    throw new RuntimeException(e);
+}
+
+System.out.println(loginDTO.getUsername());
+
+String username = loginDTO.getUsername();
+String password = loginDTO.getPassword();
+```
+opjectmapper를 활용해 dto형태로 매핑
+</details>
