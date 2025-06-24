@@ -2,13 +2,15 @@ PULL Request와 issue를 이슈번호로 연결하고 키워드를 pr 메시지�
 
 종료 키워드는 아래의 목록과 같고 pr template에는 closed로 세팅해놨습니다.
 
-- close keyword
-close
-closes
-closed
-fix
-fixes
-fixed
-resolve
-resolves
-resolved
+
+👇 close keyword
+
+- close
+- closes
+- closed
+- fix
+- fixes
+- fixed
+- resolve
+- resolves
+- resolved
